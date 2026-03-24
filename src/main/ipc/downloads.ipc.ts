@@ -1,32 +1,36 @@
 import { ipcMain, IpcMainEvent, BrowserWindow } from 'electron';
-import { IpcChannels, ConfirmDownloadPayload } from '../../shared/ipc-types';
-import QueueManager from '../core/QueueManager';
+import { IpcChannels, ConfirmDownloadPayload } from '../../shared/types';
 import { windowManager } from '../WindowManager';
+import { container } from '../di/container';
+import { QueueManager } from '../core/facade/queue-manager.facade';
+import { TYPES } from '../di/types';
+
+const queueManager = container.get<QueueManager>(TYPES.QueueManager);
 
 export function registerDownloadsIpc() {
   // Queries
   ipcMain.handle(IpcChannels.GetDownloads, () => {
-    return QueueManager.getDownloads();
+    return queueManager.getDownloads();
   });
 
   // Actions
   ipcMain.on(IpcChannels.PauseDownload, (_event: IpcMainEvent, id: string) => {
-    QueueManager.pauseDownload(id);
+    queueManager.pauseDownload(id);
   });
 
   ipcMain.on(IpcChannels.ResumeDownload, (_event: IpcMainEvent, id: string) => {
-    QueueManager.resumeDownload(id);
+    queueManager.resumeDownload(id);
   });
 
   ipcMain.on(IpcChannels.DeleteDownload, (_event: IpcMainEvent, id: string, deleteFile: boolean) => {
-    QueueManager.removeDownload(id, deleteFile);
+    queueManager.removeDownload(id, deleteFile);
   });
   
   // Note: set-speed-limit handler was missing in original code, adding stub or implementation if supported
-  // QueueManager doesn't seem to expose setSpeedLimit per item directly in the public API in the file I read,
+  // queueManager doesn't seem to expose setSpeedLimit per item directly in the public API in the file I read,
   // but let's assume it might be needed. If not supported, I'll omit or log.
-  // Looking at QueueManager, it has startEngine which sets limit. historyStore saves limit.
-  // There is no public method to update speed limit of active download dynamically in QueueManager.
+  // Looking at queueManager, it has startEngine which sets limit. historyStore saves limit.
+  // There is no public method to update speed limit of active download dynamically in queueManager.
   // I will skip implementing SetSpeedLimit handler for now to match feature parity, or add it if easy.
   // The original ipcHandlers.ts didn't have it.
 
@@ -41,7 +45,7 @@ export function registerDownloadsIpc() {
   ipcMain.on(IpcChannels.ConfirmDownload, (event: IpcMainEvent, payload: ConfirmDownloadPayload) => {
     const { url, filePath, category, size, later } = payload;
     const startNow = !later;
-    QueueManager.addDownload(url, filePath, category, size, startNow);
+    queueManager.addDownload(url, filePath, category, size, startNow);
     
     // Close the dialog window that sent this
     const win = windowManager.getWindow('download-dialog'); 

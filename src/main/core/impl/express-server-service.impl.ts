@@ -1,7 +1,7 @@
 import express, { Express } from "express";
 import { Server } from "http";
 import { EventEmitter } from "node:stream";
-import { ServerService } from "../facade/ServerService";
+import { ServerService } from "../facade/server-service.facade";
 import { injectable } from "inversify";
 
 @injectable()

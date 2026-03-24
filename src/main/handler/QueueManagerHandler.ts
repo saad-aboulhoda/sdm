@@ -1,13 +1,18 @@
 import path from "path";
-import QueueManager from "../core/QueueManager";
 import { Notification } from "electron";
 import { windowManager } from "../WindowManager";
-import { IpcChannels } from "../../shared/ipc-types";
+import { IpcChannels } from "../../shared/types";
+import { inject, injectable } from "inversify";
+import { TYPES } from "../di/types";
+import { QueueManager } from "../core/facade/queue-manager.facade";
 
-export class QueueController {
-  public static setup() {
-    QueueManager.on("download-completed", ({ id }) => {
-      const downloads = QueueManager.getDownloads();
+@injectable()
+export class QueueManagerHandler {
+  constructor(@inject(TYPES.QueueManager) private queueManager: QueueManager) {}
+
+  public handle() {
+    this.queueManager.on("download-completed", ({ id }) => {
+      const downloads = this.queueManager.getDownloads();
       const item = downloads.find((d) => d.id === id);
 
       if (item) {
@@ -19,25 +24,25 @@ export class QueueController {
       }
     });
 
-    QueueManager.on("download-progress", (data: any) => {
+    this.queueManager.on("download-progress", (data: any) => {
       windowManager
         .getWindow("main")
         ?.webContents.send(IpcChannels.DownloadProgress, data);
     });
 
-    QueueManager.on("download-completed", (data: any) => {
+    this.queueManager.on("download-completed", (data: any) => {
       windowManager
         .getWindow("main")
         ?.webContents.send(IpcChannels.DownloadCompleted, data);
     });
 
-    QueueManager.on("download-error", (data: any) => {
+    this.queueManager.on("download-error", (data: any) => {
       windowManager
         .getWindow("main")
         ?.webContents.send(IpcChannels.DownloadError, data);
     });
 
-    QueueManager.on("download-added", (data: any) => {
+    this.queueManager.on("download-added", (data: any) => {
       windowManager
         .getWindow("main")
         ?.webContents.send(IpcChannels.DownloadAdded, data);

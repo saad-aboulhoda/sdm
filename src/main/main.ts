@@ -2,18 +2,19 @@ import "reflect-metadata";
 import { app } from 'electron';
 import { windowManager } from './WindowManager';
 import { registerAllIpcHandlers } from './ipc';
-import QueueManager from './core/QueueManager';
-import { registerControllers } from './controllers';
 import { container } from './di/container';
-import { ServerService } from './core/facade/ServerService';
+import { ServerService } from './core/facade/server-service.facade';
 import { TYPES } from './di/types';
+import { registerHandlers } from "./handler";
+import { QueueManager } from "./core/facade/queue-manager.facade";
 
 
 const server = container.get<ServerService>(TYPES.ServerService);
+const queueManager = container.get<QueueManager>(TYPES.QueueManager);
 
 server.start();
 registerAllIpcHandlers();
-registerControllers();
+registerHandlers();
 
 (app as any).isQuitting = false;
 
@@ -34,7 +35,7 @@ app.on('window-all-closed', () => {
 
 app.on('before-quit', () => {
   (app as any).isQuitting = true;
-  QueueManager.stopAll();
+  queueManager.stopAll();
   server.stop();
   windowManager.closeAll();
 });
