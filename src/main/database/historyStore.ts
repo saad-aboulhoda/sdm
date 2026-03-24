@@ -1,5 +1,5 @@
 import Store from 'electron-store';
-import { DownloadItem } from '../core/StateMachine';
+import { DownloadItem } from '../../shared/types';
 
 interface AppSchema {
   downloads: DownloadItem[];

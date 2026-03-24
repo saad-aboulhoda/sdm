@@ -1,11 +1,15 @@
 import { EventEmitter } from 'events';
+import { QueueManager } from '../facade/queue-manager.facade';
 import * as path from 'path';
-import { DownloadItem, DownloadStatus } from './StateMachine';
-import { DownloadEngine } from './DownloadEngine';
-import historyStore from '../database/historyStore';
-import { getAvailablePath } from '../utils';
+import { DownloadEngine } from '../facade/download-engine.facade';
+import { DownloadEngineImpl } from './download-engine.impl';
+import historyStore from '../../database/historyStore';
+import { getAvailablePath } from '../../utils';
+import { DownloadItem, DownloadStatus } from '../../../shared/types';
+import { injectable } from 'inversify';
 
-class QueueManager extends EventEmitter {
+@injectable()
+export class QueueManagerImpl extends EventEmitter implements QueueManager {
   private downloads: DownloadItem[] = [];
   private activeEngines: Map<string, DownloadEngine> = new Map();
   private maxConcurrent: number = 3;
@@ -128,7 +132,7 @@ class QueueManager extends EventEmitter {
   private startEngine(item: DownloadItem) {
     if (this.activeEngines.has(item.id)) return;
 
-    const engine = new DownloadEngine(item.id, item.url, item.filePath, item.threads);
+    const engine = new DownloadEngineImpl(item.id, item.url, item.filePath, item.threads);
     engine.setSpeedLimit(item.speedLimit);
     
     // Restore segments if needed? 
@@ -199,5 +203,3 @@ class QueueManager extends EventEmitter {
     this.activeEngines.clear();
   }
 }
-
-export default new QueueManager();

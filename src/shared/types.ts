@@ -60,6 +60,12 @@ export interface DownloadItem {
   resumable: boolean;
 }
 
+export interface QueueState {
+  activeDownloads: number;
+  queuedDownloads: number;
+  items: DownloadItem[];
+}
+
 export interface AppSettings {
   theme: 'system' | 'light' | 'dark';
   speedLimit: number;
@@ -89,6 +95,22 @@ export interface ConfirmDownloadPayload {
 
 export interface DownloadProgressPayload {
   id: string;
+  downloaded: number;
+  total: number;
+  percent: number;
+  speed: number;
+  timeLeft: number;
+  status: DownloadStatus;
+}
+
+export interface DownloadSegment {
+  start: number;
+  end: number;
+  downloaded: number;
+  completed: boolean;
+}
+
+export interface ProgressData {
   downloaded: number;
   total: number;
   percent: number;

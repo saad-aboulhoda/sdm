@@ -3,57 +3,12 @@ import axios, { AxiosResponse } from 'axios';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
-import { DownloadStatus } from './StateMachine';
+import { DownloadSegment, DownloadStatus, ProgressData } from '../../../shared/types';
+import { DownloadEngine } from '../facade/download-engine.facade';
+import { TokenBucket } from '../facade/token-bucket.facade';
+import { TokenBucketImpl } from './token-bucket.impl';
 
-export interface DownloadSegment {
-  start: number;
-  end: number;
-  downloaded: number;
-  completed: boolean;
-}
-
-interface ProgressData {
-  downloaded: number;
-  total: number;
-  percent: number;
-  speed: number;
-  timeLeft: number;
-  status: DownloadStatus;
-}
-
-// TokenBucket for bandwidth throttling
-class TokenBucket {
-  private tokens: number;
-  private lastCheck: number;
-
-  constructor(private limit: number) {
-    this.tokens = limit;
-    this.lastCheck = Date.now();
-  }
-
-  setLimit(limit: number) {
-    this.limit = limit;
-    this.tokens = limit;
-  }
-
-  async consume(bytes: number): Promise<void> {
-    if (this.limit <= 0) return;
-    const now = Date.now();
-    const timePassed = (now - this.lastCheck) / 1000;
-    this.tokens = Math.min(this.limit, this.tokens + timePassed * this.limit);
-    this.lastCheck = now;
-    
-    this.tokens -= bytes;
-    if (this.tokens < 0) {
-      const waitTime = (-this.tokens / this.limit) * 1000;
-      await new Promise(resolve => setTimeout(resolve, waitTime));
-      this.lastCheck = Date.now();
-      this.tokens = 0;
-    }
-  }
-}
-
-export class DownloadEngine extends EventEmitter {
+export class DownloadEngineImpl extends EventEmitter implements DownloadEngine {
   public id: string;
   public url: string;
   public filePath: string;
@@ -78,7 +33,7 @@ export class DownloadEngine extends EventEmitter {
     this.url = url;
     this.filePath = filePath;
     this.threadCount = threadCount;
-    this.limiter = new TokenBucket(0);
+    this.limiter = new TokenBucketImpl(0);
     
     // Ensure temp directory exists
     this.tempDir = path.join(os.tmpdir(), 'sdm-downloads', id);

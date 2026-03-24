@@ -1,5 +1,5 @@
 import { ipcMain, IpcMainEvent, BrowserWindow, nativeTheme } from 'electron';
-import { IpcChannels, AppSettings } from '../../shared/ipc-types';
+import { IpcChannels, AppSettings } from '../../shared/types';
 import historyStore from '../database/historyStore';
 import { windowManager } from '../WindowManager';
 
