@@ -1,7 +1,11 @@
 import { ipcMain, IpcMainEvent, BrowserWindow, nativeTheme } from 'electron';
-import { IpcChannels, AppSettings } from '../../shared/ipc-types';
-import historyStore from '../database/historyStore';
-import { windowManager } from '../WindowManager';
+import { IpcChannels, AppSettings } from '../../shared/types';
+import { container } from '../di/di.container';
+import { TYPES } from '../di/di.types';
+import { IHistoryStore } from '../database/history-store.interface';
+import { windowManager } from '../window-manager';
+
+const historyStore = container.get<IHistoryStore>(TYPES.HistoryStore);
 
 export function registerSettingsIpc() {
   ipcMain.handle(IpcChannels.GetSettings, () => {

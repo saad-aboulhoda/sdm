@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
-import DownloadDialog from './DownloadDialog';
+import App from './app.wrapper';
+import DownloadDialog from './download-dialog.wrapper';
 import './index.css';
 
 const getWindowType = () => {

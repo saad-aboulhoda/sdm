@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer, IpcRendererEvent } from 'electron';
-import { IpcChannels, DownloadItem, AppSettings, ConfirmDownloadPayload, URLMetadata } from '../shared/ipc-types';
+import { IpcChannels, DownloadItem, AppSettings, ConfirmDownloadPayload, URLMetadata } from '../shared/types';
 
 const api = {
   downloads: {

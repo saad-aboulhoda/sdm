@@ -1,6 +1,6 @@
 import { WindowId, WindowConfig } from '../types/window.types';
-import { SettingsController } from '../controllers/SettingsController';
-import { MainController } from '../controllers/MainController';
+import { SettingsController } from '../controller/settings.controller';
+import { MainController } from '../controller/main.controller';
 
 export const WINDOW_CONFIGS: Record<WindowId, WindowConfig> = {
   'main': {

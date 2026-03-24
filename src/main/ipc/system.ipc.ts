@@ -1,8 +1,8 @@
 import { ipcMain, app, shell, clipboard, dialog, nativeTheme, BrowserWindow, IpcMainEvent } from 'electron';
 import * as path from 'path';
 import * as fs from 'fs';
-import { IpcChannels } from '../../shared/ipc-types';
-import { getURLMetadata, getAvailablePath } from '../utils';
+import { IpcChannels } from '../../shared/types';
+import { getURLMetadata, getAvailablePath } from '../main.utils';
 
 export function registerSystemIpc() {
   

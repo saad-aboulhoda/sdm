@@ -1,5 +1,5 @@
 import { ipcMain, IpcMainEvent, BrowserWindow } from 'electron';
-import { IpcChannels } from '../../shared/ipc-types';
+import { IpcChannels } from '../../shared/types';
 
 export function registerWindowIpc() {
   ipcMain.on(IpcChannels.WindowMinimize, (event: IpcMainEvent) => {
