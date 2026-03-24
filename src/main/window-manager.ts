@@ -1,7 +1,7 @@
 import { BrowserWindow, BrowserWindowConstructorOptions, nativeTheme } from 'electron';
 import { WindowId, IWindowManager } from './types/window.types';
 import { WINDOW_CONFIGS } from './config/windows.config';
-import { getPreloadPath, isDev } from './utils';
+import { getPreloadPath, isDev } from './main.utils';
 import path from 'path';
 
 export class WindowManager implements IWindowManager {

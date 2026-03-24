@@ -1,9 +1,9 @@
-import { container } from "../di/container";
-import { TYPES } from "../di/types";
-import { ExtentionHandler } from "./ExtentionHandler";
-import { QueueManagerHandler } from "./QueueManagerHandler";
+import { container } from "../di/di.container";
+import { TYPES } from "../di/di.types";
+import { ExtensionHandler } from "./extension.handler";
+import { QueueManagerHandler } from "./queue-manager.handler";
 
 export function registerHandlers() {
-    container.get<ExtentionHandler>(TYPES.ExtentionHandler).handle();
+    container.get<ExtensionHandler>(TYPES.ExtensionHandler).handle();
     container.get<QueueManagerHandler>(TYPES.QueueManagerHandler).handle();
 }
