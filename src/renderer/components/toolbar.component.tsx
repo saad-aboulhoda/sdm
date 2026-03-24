@@ -1,6 +1,6 @@
 import React from 'react';
 import { Plus, Play, Pause, Trash2, Info, Globe, Settings } from 'lucide-react';
-import { DownloadItem } from '../types';
+import { DownloadItem } from '../renderer.types';
 
 interface ToolbarProps {
   setShowAddModal: (show: boolean) => void;

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { AppSettings } from '../types';
+import { AppSettings } from '../renderer.types';
 
 export function useSettings() {
   const [settings, setSettings] = useState<AppSettings>({ theme: 'system', speedLimit: 0, threads: 8, maxConcurrent: 3 });

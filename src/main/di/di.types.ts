@@ -4,5 +4,6 @@ export const TYPES = {
     QueueManager: Symbol.for("QueueManager"),
     QueueManagerHandler: Symbol.for("QueueManagerHandler"),
     DownloadEngine: Symbol.for("DownloadEngine"),
-    TokenBucket: Symbol.for("TokenBucket")
+    TokenBucket: Symbol.for("TokenBucket"),
+    HistoryStore: Symbol.for("HistoryStore")
 } as const;

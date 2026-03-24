@@ -1,17 +1,15 @@
 import Store from 'electron-store';
-import { DownloadItem } from '../../shared/types';
+import { DownloadItem, AppSettings } from '../../shared/types';
+import { IHistoryStore } from './history-store.interface';
+import { injectable } from 'inversify';
 
 interface AppSchema {
   downloads: DownloadItem[];
-  settings: {
-    theme: 'system' | 'light' | 'dark';
-    speedLimit: number;
-    threads: number;
-    maxConcurrent: number;
-  };
+  settings: AppSettings;
 }
 
-class HistoryStore {
+@injectable()
+export class HistoryStoreImpl implements IHistoryStore {
   private store: Store<AppSchema>;
 
   constructor() {
@@ -33,8 +31,6 @@ class HistoryStore {
   }
 
   saveDownloads(items: DownloadItem[]): void {
-    // We only save the necessary state, not the transient progress if we want to be lightweight,
-    // but saving full state allows resuming exactly where we left off.
     this.store.set('downloads', items);
   }
 
@@ -58,13 +54,11 @@ class HistoryStore {
     this.store.set('downloads', downloads);
   }
 
-  getSettings() {
+  getSettings(): AppSettings {
     return this.store.get('settings');
   }
 
-  saveSettings(settings: AppSchema['settings']) {
+  saveSettings(settings: AppSettings) {
     this.store.set('settings', settings);
   }
 }
-
-export default new HistoryStore();

@@ -3,10 +3,11 @@ import { QueueManager } from '../facade/queue-manager.facade';
 import * as path from 'path';
 import { DownloadEngine } from '../facade/download-engine.facade';
 import { DownloadEngineImpl } from './download-engine.impl';
-import historyStore from '../../database/historyStore';
+import { IHistoryStore } from '../../database/history-store.interface';
 import { getAvailablePath } from '../../main.utils';
 import { DownloadItem, DownloadStatus } from '../../../shared/types';
-import { injectable } from 'inversify';
+import { inject, injectable } from 'inversify';
+import { TYPES } from '../../di/di.types';
 
 @injectable()
 export class QueueManagerImpl extends EventEmitter implements QueueManager {
@@ -14,14 +15,16 @@ export class QueueManagerImpl extends EventEmitter implements QueueManager {
   private activeEngines: Map<string, DownloadEngine> = new Map();
   private maxConcurrent: number = 3;
 
-  constructor() {
+  constructor(
+    @inject(TYPES.HistoryStore) private historyStore: IHistoryStore
+  ) {
     super();
     this.loadState();
   }
 
   private loadState() {
-    this.downloads = historyStore.getDownloads();
-    const settings = historyStore.getSettings();
+    this.downloads = this.historyStore.getDownloads();
+    const settings = this.historyStore.getSettings();
     this.maxConcurrent = settings.maxConcurrent || 3;
     
     // Reset any 'Downloading' or 'Pending' states to 'Paused' or 'Interrupted' on restart
@@ -31,7 +34,7 @@ export class QueueManagerImpl extends EventEmitter implements QueueManager {
         d.status = 'Paused';
       }
     });
-    historyStore.saveDownloads(this.downloads);
+    this.historyStore.saveDownloads(this.downloads);
   }
 
   public getDownloads(): DownloadItem[] {
@@ -42,7 +45,7 @@ export class QueueManagerImpl extends EventEmitter implements QueueManager {
     const finalPath = getAvailablePath(filePath);
     const fileName = path.basename(finalPath);
     const id = Date.now().toString();
-    const settings = historyStore.getSettings();
+    const settings = this.historyStore.getSettings();
 
     const item: DownloadItem = {
       id,
@@ -63,7 +66,7 @@ export class QueueManagerImpl extends EventEmitter implements QueueManager {
     };
 
     this.downloads.push(item);
-    historyStore.saveDownloads(this.downloads);
+    this.historyStore.saveDownloads(this.downloads);
     this.emit('download-added', item);
 
     if (startNow) {
@@ -115,7 +118,7 @@ export class QueueManagerImpl extends EventEmitter implements QueueManager {
 
     // Remove from list
     this.downloads = this.downloads.filter(d => d.id !== id);
-    historyStore.saveDownloads(this.downloads);
+    this.historyStore.saveDownloads(this.downloads);
     this.emit('download-removed', id);
   }
 
@@ -193,7 +196,7 @@ export class QueueManagerImpl extends EventEmitter implements QueueManager {
       // Saving progress continuously to disk is bad for IO.
       // We save if status changed or completed.
       if (updates.status && updates.status !== 'Downloading') {
-          historyStore.saveDownloads(this.downloads);
+          this.historyStore.saveDownloads(this.downloads);
       }
     }
   }
