@@ -1,8 +1,9 @@
-import { BrowserWindow, BrowserWindowConstructorOptions, nativeTheme } from 'electron';
+import { BrowserWindow, BrowserWindowConstructorOptions, nativeTheme, app } from 'electron';
 import { WindowId, IWindowManager } from './types/window.types';
 import { WINDOW_CONFIGS } from './config/windows.config';
 import { getPreloadPath, isDev } from './main.utils';
 import path from 'path';
+
 
 export class WindowManager implements IWindowManager {
   private static instance: WindowManager;
@@ -81,7 +82,8 @@ export class WindowManager implements IWindowManager {
       win.loadURL(`http://localhost:3000/#${route}`);
     } else {
       const hash = route.startsWith('/') ? route.substring(1) : route;
-      win.loadFile(path.join(__dirname, '../renderer/index.html'), { hash });
+      const indexPath = path.join(app.getAppPath(), 'dist/renderer/index.html');
+      win.loadFile(indexPath, { hash });
     }
 
     // Lifecycle: Graceful show

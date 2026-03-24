@@ -4,6 +4,7 @@ import * as fs from "fs";
 import axios from "axios";
 
 export function isDev(): boolean {
+  if (process.env.NODE_ENV === "production") return false;
   return process.env.NODE_ENV === "development" || !app.isPackaged;
 }
 
