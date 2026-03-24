@@ -4,7 +4,7 @@ import * as path from 'path';
 import { DownloadEngine } from '../facade/download-engine.facade';
 import { DownloadEngineImpl } from './download-engine.impl';
 import historyStore from '../../database/historyStore';
-import { getAvailablePath } from '../../utils';
+import { getAvailablePath } from '../../main.utils';
 import { DownloadItem, DownloadStatus } from '../../../shared/types';
 import { injectable } from 'inversify';
 

@@ -1,11 +1,11 @@
 import { Container } from "inversify";
 import { ServerService } from "../core/facade/server-service.facade";
-import { TYPES } from "./types";
+import { TYPES } from "./di.types";
 import { ExpressServerService } from "../core/impl/express-server-service.impl";
-import { ExtentionHandler } from "../handler/ExtentionHandler";
+import { ExtensionHandler } from "../handler/extension.handler";
 import { QueueManager } from "../core/facade/queue-manager.facade";
 import { QueueManagerImpl } from "../core/impl/queue-manager.impl";
-import { QueueManagerHandler } from "../handler/QueueManagerHandler";
+import { QueueManagerHandler } from "../handler/queue-manager.handler";
 
 const container = new Container();
 
@@ -14,7 +14,7 @@ container.bind<ServerService>(TYPES.ServerService).to(ExpressServerService).inSi
 container.bind<QueueManager>(TYPES.QueueManager).to(QueueManagerImpl).inSingletonScope();
 
 // Handlers
-container.bind<ExtentionHandler>(TYPES.ExtentionHandler).to(ExtentionHandler);
+container.bind<ExtensionHandler>(TYPES.ExtensionHandler).to(ExtensionHandler);
 container.bind<QueueManagerHandler>(TYPES.QueueManagerHandler).to(QueueManagerHandler);
 
 

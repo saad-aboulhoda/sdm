@@ -1,9 +1,9 @@
 import path from "path";
 import { Notification } from "electron";
-import { windowManager } from "../WindowManager";
+import { windowManager } from "../window-manager";
 import { IpcChannels } from "../../shared/types";
 import { inject, injectable } from "inversify";
-import { TYPES } from "../di/types";
+import { TYPES } from "../di/di.types";
 import { QueueManager } from "../core/facade/queue-manager.facade";
 
 @injectable()

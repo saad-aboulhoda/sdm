@@ -1,9 +1,9 @@
 import { ipcMain, IpcMainEvent, BrowserWindow } from 'electron';
 import { IpcChannels, ConfirmDownloadPayload } from '../../shared/types';
-import { windowManager } from '../WindowManager';
-import { container } from '../di/container';
+import { windowManager } from '../window-manager';
+import { container } from '../di/di.container';
 import { QueueManager } from '../core/facade/queue-manager.facade';
-import { TYPES } from '../di/types';
+import { TYPES } from '../di/di.types';
 
 const queueManager = container.get<QueueManager>(TYPES.QueueManager);
 
