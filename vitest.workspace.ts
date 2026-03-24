@@ -7,6 +7,7 @@ export default defineWorkspace([
       name: 'renderer',
       environment: 'jsdom',
       include: ['src/renderer/**/*.test.{ts,tsx}'],
+      exclude: ['dist/**', 'node_modules/**', 'tests/e2e/**'],
       setupFiles: ['./src/renderer/setup-tests.ts'],
     }
   },
@@ -15,6 +16,7 @@ export default defineWorkspace([
       name: 'main',
       environment: 'node',
       include: ['src/main/**/*.test.ts'],
+      exclude: ['dist/**', 'node_modules/**', 'tests/e2e/**'],
     }
   }
 ])

@@ -16,7 +16,8 @@
     "build": "tsc -p tsconfig.json && vite build",
     "start": "electron .",
     "dist": "npm run build && electron-builder",
-    "test": "vitest",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:e2e": "playwright test",
     "test:all": "npm run test && npm run test:e2e"
