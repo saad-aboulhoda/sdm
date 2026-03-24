@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "SDM - Segmented Download Manager Extension",
+  "version": "1.0",
+  "description": "Download with SDM (Segmented Download Manager)",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:19912/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
