@@ -1,6 +1,6 @@
 import React from 'react';
 import { FileText, Download, AlertCircle } from 'lucide-react';
-import { DownloadItem } from '../types';
+import { DownloadItem } from '../renderer.types';
 
 interface DownloadsTableProps {
   downloads: DownloadItem[];

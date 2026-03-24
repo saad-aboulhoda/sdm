@@ -1,6 +1,6 @@
 import React from 'react';
 import { Info } from 'lucide-react';
-import { DownloadItem } from '../types';
+import { DownloadItem } from '../renderer.types';
 
 interface InfoModalProps {
   selectedDownload: DownloadItem;

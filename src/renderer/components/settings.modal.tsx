@@ -1,6 +1,6 @@
 import React from 'react';
 import { Settings, Sun, Moon, Monitor, Gauge } from 'lucide-react';
-import { AppSettings } from '../types';
+import { AppSettings } from '../renderer.types';
 
 interface SettingsModalProps {
   tempSettings: AppSettings;

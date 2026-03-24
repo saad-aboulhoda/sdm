@@ -1,20 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { List, Folder, FileText, Music, Settings, Film, Download } from 'lucide-react';
-import { useDownloads } from '../hooks/useDownloads';
-import { useSettings } from '../hooks/useSettings';
-import { useTheme } from '../hooks/useTheme';
-import { Category } from '../types';
-import { formatSize, formatDate, formatSpeed } from '../utils';
-import { TitleBar } from '../components/TitleBar';
-import { Sidebar } from '../components/Sidebar';
-import { Toolbar } from '../components/Toolbar';
-import { DownloadsTable } from '../components/DownloadsTable';
-import { Footer } from '../components/Footer';
-import { ContextMenu } from '../components/ContextMenu';
-import { SettingsModal } from '../components/SettingsModal';
-import { InfoModal } from '../components/InfoModal';
-import { AddURLModal } from '../components/AddURLModal';
-import { DeleteModal } from '../components/DeleteModal';
+import { useDownloads } from '../hooks/use-downloads.hook';
+import { useSettings } from '../hooks/use-settings.hook';
+import { useTheme } from '../hooks/use-theme.hook';
+import { Category } from '../renderer.types';
+import { formatSize, formatDate, formatSpeed } from '../renderer.utils';
+import { TitleBar } from '../components/title-bar.component';
+import { Sidebar } from '../components/sidebar.component';
+import { Toolbar } from '../components/toolbar.component';
+import { DownloadsTable } from '../components/downloads.table';
+import { Footer } from '../components/footer.component';
+import { ContextMenu } from '../components/context-menu.component';
+import { SettingsModal } from '../components/settings.modal';
+import { InfoModal } from '../components/info.modal';
+import { AddURLModal } from '../components/add-url.modal';
+import { DeleteModal } from '../components/delete.modal';
 
 const categories: Category[] = [
   { id: 'all', name: 'All Downloads', icon: List },

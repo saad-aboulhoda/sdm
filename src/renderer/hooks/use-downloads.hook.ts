@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { DownloadItem } from '../types';
-import { formatSpeed, formatTimeLeft } from '../utils';
+import { DownloadItem } from '../renderer.types';
+import { formatSpeed, formatTimeLeft } from '../renderer.utils';
 
 export function useDownloads() {
   const [downloads, setDownloads] = useState<DownloadItem[]>([]);

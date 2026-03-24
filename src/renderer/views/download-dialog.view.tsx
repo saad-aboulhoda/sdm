@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Download, Loader2, AlertCircle, Globe, Folder, FileText } from 'lucide-react';
-import { useTheme } from '../hooks/useTheme';
-import { TitleBar } from '../components/TitleBar';
-import { formatSize } from '../utils';
+import { useTheme } from '../hooks/use-theme.hook';
+import { TitleBar } from '../components/title-bar.component';
+import { formatSize } from '../renderer.utils';
 
 export const DownloadDialogView: React.FC = () => {
   const { applyTheme } = useTheme();

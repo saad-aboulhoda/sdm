@@ -1,6 +1,6 @@
 import React from 'react';
 import { Download } from 'lucide-react';
-import { Category, DownloadItem } from '../types';
+import { Category, DownloadItem } from '../renderer.types';
 
 interface SidebarProps {
   categories: Category[];

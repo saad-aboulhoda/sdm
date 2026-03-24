@@ -1,6 +1,6 @@
 import React from 'react';
 import { Play, Pause, Folder, Copy, Info, Trash2 } from 'lucide-react';
-import { DownloadItem } from '../types';
+import { DownloadItem } from '../renderer.types';
 
 interface ContextMenuProps {
   x: number;

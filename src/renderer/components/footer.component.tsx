@@ -1,5 +1,5 @@
 import React from 'react';
-import { DownloadItem, AppSettings } from '../types';
+import { DownloadItem, AppSettings } from '../renderer.types';
 
 interface FooterProps {
   downloads: DownloadItem[];
