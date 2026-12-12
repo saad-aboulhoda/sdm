@@ -1,28 +1,30 @@
 import 'reflect-metadata';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { EventEmitter } from 'events';
+import { QueueManagerImpl } from './queue-manager.impl';
 import { DownloadItem } from '../../../shared/types';
 import { IHistoryStore } from '../../database/history-store.interface';
 
-// Each engine the queue starts is recorded here so tests can drive it.
-const engines: FakeEngine[] = [];
-
-class FakeEngine extends EventEmitter {
-  started = false;
-  paused = false;
-  constructor(public id: string, public url: string, public filePath: string, public threads: number) {
-    super();
-    engines.push(this);
-  }
-  setSpeedLimit() {}
-  start() { this.started = true; }
-  pause() { this.paused = true; }
-}
+// vi.mock calls are hoisted above imports, so the fake engine lives in vi.hoisted.
+const { engines, FakeEngine } = vi.hoisted(() => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { EventEmitter } = require('events') as typeof import('events');
+  const engines: InstanceType<typeof FakeEngine>[] = [];
+  class FakeEngine extends EventEmitter {
+    started = false;
+    paused = false;
+    constructor(public id: string, public url: string, public filePath: string, public threads: number) {
+      super();
+      engines.push(this);
+    }
+    setSpeedLimit() {}
+    start() { this.started = true; }
+    pause() { this.paused = true; }
+    }
+  return { engines, FakeEngine };
+});
 
 vi.mock('./download-engine.impl', () => ({ DownloadEngineImpl: FakeEngine }));
 vi.mock('../../main.utils', () => ({ getAvailablePath: (p: string) => p }));
-
-const { QueueManagerImpl } = await import('./queue-manager.impl');
 
 function storeWith(downloads: Partial<DownloadItem>[] = [], maxConcurrent = 2): IHistoryStore {
   let saved = downloads as DownloadItem[];
