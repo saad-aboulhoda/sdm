@@ -2,12 +2,12 @@
   "name": "sdm",
   "productName": "SDM",
   "version": "0.1.0-alpha.1",
-  "description": "A high-speed segmented download manager clone",
+  "description": "Segmented, multi-threaded desktop download manager with a persistent queue, pause/resume and a browser extension",
   "author": {
-    "name": "Saad",
-    "email": "saad@example.com"
+    "name": "Saad ABOULHODA",
+    "url": "https://github.com/saad-aboulhoda"
   },
-  "homepage": "https://github.com/saad/sdm",
+  "homepage": "https://github.com/saad-aboulhoda/sdm",
   "main": "dist/main/main.js",
   "scripts": {
     "dev": "concurrently \"npm run dev:renderer\" \"npm run dev:main\"",
@@ -20,7 +20,8 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:e2e": "playwright test",
-    "test:all": "npm run test && npm run test:e2e"
+    "test:all": "npm run test && npm run test:e2e",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "build": {
     "appId": "com.sdm.downloadmanager",
@@ -39,7 +40,7 @@
         "deb"
       ],
       "category": "Network",
-      "maintainer": "Saad <saad@example.com>"
+      "maintainer": "Saad ABOULHODA"
     },
     "win": {
       "target": "nsis"
@@ -80,5 +81,6 @@
     "typescript": "^5.2.2",
     "vite": "^4.5.0",
     "vitest": "^4.1.1"
-  }
+  },
+  "license": "MIT"
 }

@@ -57,7 +57,7 @@ export class DownloadEngineImpl extends EventEmitter implements DownloadEngine {
       // 1. Get Metadata / Head request
       if (this.totalSize === 0) {
         const head = await axios.head(this.url);
-        this.totalSize = parseInt(head.headers['content-length'] || '0');
+        this.totalSize = parseInt(String(head.headers['content-length'] ?? '0'), 10);
         const acceptRanges = head.headers['accept-ranges'] === 'bytes';
         
         if (!acceptRanges && this.totalSize > 0) {

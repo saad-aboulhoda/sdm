@@ -107,7 +107,7 @@ export async function getURLMetadata(url: string): Promise<URLMetadata> {
       success: true,
       url,
       fileName,
-      size: parseInt(response.headers["content-length"] || "0"),
+      size: parseInt(String(response.headers["content-length"] ?? "0"), 10),
       acceptRanges: response.headers["accept-ranges"] === "bytes",
       category: getCategory(fileName),
     };
@@ -125,7 +125,7 @@ export async function getURLMetadata(url: string): Promise<URLMetadata> {
         success: true,
         url,
         fileName,
-        size: parseInt(response.headers["content-length"] || "0"), // might be wrong with Range header
+        size: parseInt(String(response.headers["content-length"] ?? "0"), 10), // might be wrong with Range header
         acceptRanges: response.status === 206,
         category: getCategory(fileName),
       };

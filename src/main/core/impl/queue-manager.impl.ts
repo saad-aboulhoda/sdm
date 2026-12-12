@@ -1,6 +1,7 @@
 import { EventEmitter } from 'events';
 import { QueueManager } from '../facade/queue-manager.facade';
 import * as path from 'path';
+import { randomUUID } from 'crypto';
 import { DownloadEngine } from '../facade/download-engine.facade';
 import { DownloadEngineImpl } from './download-engine.impl';
 import { IHistoryStore } from '../../database/history-store.interface';
@@ -44,7 +45,7 @@ export class QueueManagerImpl extends EventEmitter implements QueueManager {
   public addDownload(url: string, filePath: string, category: string, size: number, startNow: boolean): DownloadItem {
     const finalPath = getAvailablePath(filePath);
     const fileName = path.basename(finalPath);
-    const id = Date.now().toString();
+    const id = randomUUID(); // Date.now() collided when several URLs were added at once
     const settings = this.historyStore.getSettings();
 
     const item: DownloadItem = {
