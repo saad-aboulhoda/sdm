@@ -8,7 +8,7 @@
 Downloads survive restarts, can be paused and resumed, are throttled by a configurable speed limit,
 and can be sent straight from the browser through a companion extension.
 
-![SDM main window](docs/screenshot.png)
+![SDM main window with sample downloads](docs/screenshot.png)
 
 ## Features
 
