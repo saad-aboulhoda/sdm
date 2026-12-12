@@ -19,7 +19,7 @@ const { engines, FakeEngine } = vi.hoisted(() => {
     setSpeedLimit() {}
     start() { this.started = true; }
     pause() { this.paused = true; }
-    }
+  }
   return { engines, FakeEngine };
 });
 
